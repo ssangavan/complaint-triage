@@ -31,3 +31,4 @@ Input: complaint narrative. Target: product category.
 - [ ] Fallback threshold and cost analysis
 - [ ] API and Docker
 - [ ] Final write-up
+- [ ] Final write-up
