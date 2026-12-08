@@ -45,12 +45,21 @@ Credit reporting, debt management, payday/personal loan and prepaid card
 predictions always go to a person. Thresholds were tuned on April, so these
 figures are likely optimistic.
 
+## Test results (May 2026, 15,559 complaints)
+- Macro-F1 0.728, accuracy 0.811
+- 69.5% auto-routed, with 91.8% accuracy on those
+- Auto-routed checking/savings predictions reached 89.7% precision,
+  slightly below the 90% target
+- Four categories are always sent to a person
+- Results cover one test month of US data
+
 ## Status
 - [x] Problem framing
 - [x] Data collection
-- [ ] Cleaning and exploration
-- [ ] Modelling
-- [ ] Fallback threshold and cost analysis
+- [x] Cleaning and exploration
+- [x] Modelling
+- [x] Fallback threshold Analysis 
+- [ ] Cost Analysis
 - [ ] API and Docker
 - [ ] Final write-up
 - [ ] Final write-up
