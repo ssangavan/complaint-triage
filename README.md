@@ -32,6 +32,19 @@ to 2% in January 2026. The cause has not been established.
 Training windows (Sep–Mar and Jan–Mar) are compared on April 2026.
 May 2026 is held out for the final test.
 
+## Validation results (April 2026)
+TF-IDF + logistic regression, trained on Sep 2025 to Mar 2026.
+Macro-F1: 0.729. Accuracy: 0.813.
+
+| Review policy | Auto-routed | Accuracy when auto-routed |
+|---|---|---|
+| One threshold (0.57) | 74.2% | 90.0% |
+| Per-category thresholds (chosen) | 70.2% | 92.1% |
+
+Credit reporting, debt management, payday/personal loan and prepaid card
+predictions always go to a person. Thresholds were tuned on April, so these
+figures are likely optimistic.
+
 ## Status
 - [x] Problem framing
 - [x] Data collection
