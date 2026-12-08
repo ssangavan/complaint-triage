@@ -17,7 +17,7 @@ Input: complaint narrative. Target: product category.
 ## Compare
 1. Majority-class baseline
 2. TF-IDF + logistic regression
-3. LLM classifier (on a fixed sample)
+3. LLM classifier (not run; possible future work)
 
 ## Limitations
 - Published narratives are not a representative sample of consumers
