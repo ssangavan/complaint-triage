@@ -53,13 +53,28 @@ figures are likely optimistic.
 - Four categories are always sent to a person
 - Results cover one test month of US data
 
+## Run it
+The data and model are not stored in this repo. Download the CFPB archive
+exports (Sep 2025 to May 2026) into `data/`, then:
+
+```
+pip install -r requirements.txt
+python src/prepare_data.py
+python src/set_threshold.py
+python src/category_thresholds.py
+docker build -t complaint-triage .
+docker run --rm -p 8000:8000 complaint-triage
+```
+
+Open http://127.0.0.1:8000/docs
+
 ## Status
 - [x] Problem framing
 - [x] Data collection
 - [x] Cleaning and exploration
 - [x] Modelling
 - [x] Fallback threshold Analysis 
-- [ ] Cost Analysis
+- [x] Cost Analysis
 - [ ] API and Docker
 - [ ] Final write-up
 - [ ] Final write-up
