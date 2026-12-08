@@ -1,9 +1,18 @@
 # Complaint Triage with Human Fallback
 
-Routes financial complaints to a product category from their text, and sends
-uncertain cases to a person.
+## Question
+Can incoming financial complaints be routed to the right product category
+automatically from their text, and which ones should go to a person instead?
 
-**May 2026 test (15,559 complaints):** 69.5% auto-routed with 91.8% accuracy.
+## Why it matters
+Sorting complaints by hand takes time, but routing one to the wrong team can
+delay a response. This project tests how much can be automated while aiming
+for 90% accuracy on the complaints routed automatically.
+
+## Answer
+On 15,559 complaints from May 2026, held out from training and tuning,
+69.5% were auto-routed with 91.8% accuracy. The remaining 30.5% were sent
+to human review.
 
 ## Data
 CFPB Consumer Complaint Database narratives archive (US),
