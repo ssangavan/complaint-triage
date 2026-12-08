@@ -1,0 +1,24 @@
+Test rows: 15,559
+Macro-F1: 0.728
+Accuracy: 0.811
+Auto-routed: 69.5%
+Accuracy when auto-routed: 91.8%
+
+Auto-routed only, by category:
+                                                         precision    recall  f1-score   support
+
+                            Checking or savings account      0.897     0.918     0.908      2002
+                                            Credit card      0.904     0.932     0.918      2418
+    Credit reporting or other personal consumer reports      0.000     0.000     0.000        44
+                                        Debt collection      0.933     0.955     0.944      3659
+                              Debt or credit management      0.000     0.000     0.000        50
+     Money transfer, virtual currency, or money service      0.944     0.597     0.732       370
+                                               Mortgage      0.935     0.984     0.959      1082
+Payday loan, title loan, personal loan, or advance loan      0.000     0.000     0.000        72
+                                           Prepaid card      0.000     0.000     0.000        14
+                                           Student loan      0.915     0.958     0.936       520
+                                  Vehicle loan or lease      0.903     0.950     0.926       578
+
+                                               accuracy                          0.918     10809
+                                              macro avg      0.585     0.572     0.575     10809
+                                           weighted avg      0.903     0.918     0.909     10809
