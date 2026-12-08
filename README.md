@@ -23,9 +23,18 @@ Input: complaint narrative. Target: product category.
 - Published narratives are not a representative sample of consumers
 - Product labels may contain errors
 
+## Data shift
+Among complaints with text, credit reporting fell from 48% in December 2025
+to 2% in January 2026. The cause has not been established.
+
+![Product mix by month](reports/product_mix_by_month.png)
+
+Training windows (Sep–Mar and Jan–Mar) are compared on April 2026.
+May 2026 is held out for the final test.
+
 ## Status
 - [x] Problem framing
-- [ ] Data collection
+- [x] Data collection
 - [ ] Cleaning and exploration
 - [ ] Modelling
 - [ ] Fallback threshold and cost analysis

@@ -1,0 +1,5 @@
+window,model,train_rows,macro_f1,accuracy
+all_months,majority,207815,0.003,0.019
+all_months,tfidf_logreg,207815,0.729,0.813
+recent_months,majority,49644,0.04,0.278
+recent_months,tfidf_logreg,49644,0.723,0.806
