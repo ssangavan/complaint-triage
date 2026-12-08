@@ -1,27 +1,14 @@
 # Complaint Triage with Human Fallback
 
-## Question
-Can incoming financial complaints be routed to the right product team
-automatically, and which ones should go to a person instead?
+Routes financial complaints to a product category from their text, and sends
+uncertain cases to a person.
+
+**May 2026 test (15,559 complaints):** 69.5% auto-routed with 91.8% accuracy.
 
 ## Data
-CFPB Consumer Complaint Database narratives archive (historical, US).
-Input: complaint narrative. Target: product category.
-
-## Evaluation
-- Train on older complaints, test on newer ones
-- Macro-F1, so small categories count
-- Share of complaints auto-routed at 90% accuracy on those routed
-- Cost and speed per 1,000 complaints
-
-## Compare
-1. Majority-class baseline
-2. TF-IDF + logistic regression
-3. LLM classifier (not run; possible future work)
-
-## Limitations
-- Published narratives are not a representative sample of consumers
-- Product labels may contain errors
+CFPB Consumer Complaint Database narratives archive (US),
+September 2025 to May 2026: 242,647 complaints with text after removing
+duplicates. See the [data dictionary](docs/data_dictionary.md).
 
 ## Data shift
 Among complaints with text, credit reporting fell from 48% in December 2025
@@ -29,33 +16,25 @@ to 2% in January 2026. The cause has not been established.
 
 ![Product mix by month](reports/product_mix_by_month.png)
 
-Training windows (Sep–Mar and Jan–Mar) are compared on April 2026.
-May 2026 is held out for the final test.
+## Method
+- TF-IDF + logistic regression, compared with a majority-class baseline
+- Train: Sep 2025 to Mar 2026. Validation: April. Test: May
+- All-months training (macro-F1 0.729) slightly beat Jan to Mar only (0.723)
+- Per-category confidence thresholds, targeting 90% accuracy
 
-## Validation results (April 2026)
-TF-IDF + logistic regression, trained on Sep 2025 to Mar 2026.
-Macro-F1: 0.729. Accuracy: 0.813.
-
-| Review policy | Auto-routed | Accuracy when auto-routed |
+## Results
+| | April (validation) | May (test) |
 |---|---|---|
-| One threshold (0.57) | 74.2% | 90.0% |
-| Per-category thresholds (chosen) | 70.2% | 92.1% |
+| Macro-F1 | 0.729 | 0.728 |
+| Accuracy, all complaints | 0.813 | 0.811 |
+| Auto-routed | 70.2% | 69.5% |
+| Accuracy when auto-routed | 92.1% | 91.8% |
 
 Credit reporting, debt management, payday/personal loan and prepaid card
-predictions always go to a person. Thresholds were tuned on April, so these
-figures are likely optimistic.
-
-## Test results (May 2026, 15,559 complaints)
-- Macro-F1 0.728, accuracy 0.811
-- 69.5% auto-routed, with 91.8% accuracy on those
-- Auto-routed checking/savings predictions reached 89.7% precision,
-  slightly below the 90% target
-- Four categories are always sent to a person
-- Results cover one test month of US data
+predictions always go to a person.
 
 ## Run it
-The data and model are not stored in this repo. Download the CFPB archive
-exports (Sep 2025 to May 2026) into `data/`, then:
+Download the archive exports (Sep 2025 to May 2026) into `data/`, then:
 
 ```
 pip install -r requirements.txt
@@ -68,13 +47,10 @@ docker run --rm -p 8000:8000 complaint-triage
 
 Open http://127.0.0.1:8000/docs
 
-## Status
-- [x] Problem framing
-- [x] Data collection
-- [x] Cleaning and exploration
-- [x] Modelling
-- [x] Fallback threshold Analysis 
-- [x] Cost Analysis
-- [ ] API and Docker
-- [ ] Final write-up
-- [ ] Final write-up
+## Limitations
+- Published narratives are not a representative sample of consumers
+- Product labels may contain errors
+- Only exact duplicates were removed; near-identical letters may remain
+- One test month; auto-routed checking/savings precision was 89.7%,
+  just under target
+- No cost analysis or LLM comparison yet
